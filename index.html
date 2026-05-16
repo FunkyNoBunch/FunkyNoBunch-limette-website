@@ -571,6 +571,89 @@
 
   .gallery-item:hover .gallery-caption { opacity: 1; }
 
+
+  .virtual-tour-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 3px;
+  }
+
+  .virtual-tour-card {
+    position: relative;
+    display: flex;
+    min-height: 280px;
+    overflow: hidden;
+    text-decoration: none;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(201,168,76,0.18), transparent 26%),
+      linear-gradient(135deg, #261709 0%, #140f08 62%, #090704 100%);
+    border: 1px solid rgba(201,168,76,0.18);
+    color: var(--cream);
+  }
+
+  .virtual-tour-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(201,168,76,0.08), transparent 42%, rgba(0,0,0,0.22));
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+  }
+
+  .virtual-tour-card:hover::before { opacity: 1; }
+
+  .virtual-tour-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .virtual-tour-icon {
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(201,168,76,0.65);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+
+  .virtual-tour-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .virtual-tour-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+
+  .virtual-tour-button {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    border: 1px solid rgba(245,240,232,0.22);
+    padding: 0.55rem 1.1rem;
+  }
+
   /* ─── FEIERN ─── */
   .feiern {
     background: var(--ink);
@@ -785,6 +868,8 @@
     .split.reverse { direction: ltr; }
     .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
     .gallery-item.tall, .gallery-item.wide { grid-row: auto; grid-column: auto; }
+    .virtual-tour-grid { grid-template-columns: 1fr; }
+    .virtual-tour-card { min-height: 230px; }
     .events-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .mittagstisch { grid-template-columns: 1fr; }
     .mittagstisch-content { padding: 3rem 1.5rem; }
@@ -1003,26 +1088,25 @@
       <div class="gallery-caption">Catering seit 1994</div>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px;">
-    <a href="https://www.google.com/maps/@50.973607,6.7799458,0a,82.2y,351h,90t/data=!3m4!1e1!3m2!1sAF1QipPQA8C0Uven6JT84J6ySdq7cCYIQid1ZSIHp-E8!2e10?source=apiv3" target="_blank" style="position:relative;display:block;height:280px;overflow:hidden;text-decoration:none;background:#1a1208;">
-      <img src="img/feiern.jpg" alt="Innenansicht 360°" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.45);transition:filter 0.4s,transform 0.5s;transform:scale(1.02);" onmouseover="this.style.filter='brightness(0.25)';this.style.transform='scale(1.06)'" onmouseout="this.style.filter='brightness(0.45)';this.style.transform='scale(1.02)'">
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
-        <div style="width:56px;height:56px;border:1px solid rgba(201,168,76,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🧭</div>
-        <div style="text-align:center;">
-          <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:0.4rem;">Virtueller Rundgang</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:#f5f0e8;line-height:1.1;">Innenansicht</div>
+  <div class="virtual-tour-grid">
+    <a href="https://www.google.com/maps/@50.973607,6.7799458,0a,82.2y,351h,90t/data=!3m4!1e1!3m2!1sAF1QipPQA8C0Uven6JT84J6ySdq7cCYIQid1ZSIHp-E8!2e10?source=apiv3" target="_blank" class="virtual-tour-card">
+      <div class="virtual-tour-inner">
+        <div class="virtual-tour-icon">360°</div>
+        <div>
+          <div class="virtual-tour-label">Virtueller Rundgang</div>
+          <div class="virtual-tour-title">Innenansicht</div>
         </div>
-        <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);border:1px solid rgba(245,240,232,0.2);padding:0.4rem 1rem;">360° öffnen</div>
+        <div class="virtual-tour-button">360° öffnen</div>
       </div>
     </a>
-    <a href="https://www.google.com/maps/@50.973437,6.7801267,0a,82.2y,286h,90t/data=!3m4!1e1!3m2!1sAF1QipNmJiynZyz_wDS4xU_-o6iUyU8rwxRE0Uc2Zvjt!2e10?source=apiv3" target="_blank" style="position:relative;display:block;height:280px;overflow:hidden;text-decoration:none;background:#1a1208;">
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
-        <div style="width:56px;height:56px;border:1px solid rgba(201,168,76,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🧭</div>
-        <div style="text-align:center;">
-          <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:0.4rem;">Virtueller Rundgang</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:#f5f0e8;line-height:1.1;">Außenansicht</div>
+    <a href="https://www.google.com/maps/@50.973437,6.7801267,0a,82.2y,286h,90t/data=!3m4!1e1!3m2!1sAF1QipNmJiynZyz_wDS4xU_-o6iUyU8rwxRE0Uc2Zvjt!2e10?source=apiv3" target="_blank" class="virtual-tour-card">
+      <div class="virtual-tour-inner">
+        <div class="virtual-tour-icon">360°</div>
+        <div>
+          <div class="virtual-tour-label">Virtueller Rundgang</div>
+          <div class="virtual-tour-title">Außenansicht</div>
         </div>
-        <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);border:1px solid rgba(245,240,232,0.2);padding:0.4rem 1rem;">360° öffnen</div>
+        <div class="virtual-tour-button">360° öffnen</div>
       </div>
     </a>
   </div>
