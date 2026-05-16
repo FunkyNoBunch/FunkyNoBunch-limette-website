@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weinhaus Die Fledermaus – Pulheim-Sinthern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #f5f0e8;
+    --wine: #6b1f2a;
+    --wine-light: #8b2d3a;
+    --gold: #c9a84c;
+    --gold-pale: #e8d5a3;
+    --stone: #8a7e6e;
+    --paper: #ede8df;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(26,18,8,0.95) 0%, transparent 100%);
+    transition: background 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(26,18,8,0.97);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover {
+    opacity: 1;
+    color: var(--gold);
+  }
+
+  .nav-reserve {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-reserve:hover { background: var(--gold-pale); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://img2.storyblok.com/1280x0/f/81634/539x901/cef4161ece/startseite-0426.jpg');
+    background-size: cover;
+    background-position: center top;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-out forwards;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.0); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,18,8,0.2) 0%,
+      rgba(26,18,8,0.1) 40%,
+      rgba(26,18,8,0.85) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 4rem 5rem;
+    max-width: 700px;
+    animation: fadeUp 1.2s 0.3s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-pale);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ─── INFO STRIP ─── */
+  .info-strip {
+    background: var(--wine);
+    padding: 1.2rem 4rem;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.3);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .info-strip-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .info-strip-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .info-strip-value {
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+
+  .info-strip-sep {
+    width: 1px;
+    height: 30px;
+    background: rgba(201,168,76,0.25);
+  }
+
+  /* ─── SECTION BASICS ─── */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0.6;
+  }
+
+  /* ─── AKTUELL (Öffnungszeiten + Menü) ─── */
+  .aktuell {
+    background: #201608;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .aktuell-col {
+    padding: 5rem 4rem;
+    border-right: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .aktuell-col:last-child { border-right: none; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .info-block-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .info-block-text {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    opacity: 0.75;
+  }
+
+  .menu-prices {
+    display: flex;
+    gap: 0;
+    margin: 2rem 0;
+  }
+
+  .price-item {
+    flex: 1;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-right: none;
+  }
+
+  .price-item:last-child { border-right: 1px solid rgba(201,168,76,0.15); }
+
+  .price-gang {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+  }
+
+  .price-euro {
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+
+  /* ─── BILD + TEXT SPLIT ─── */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .split.reverse { direction: rtl; }
+  .split.reverse > * { direction: ltr; }
+
+  .split-img {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .split-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s ease;
+  }
+
+  .split-img:hover img { transform: scale(1.03); }
+
+  .split-text {
+    background: #201608;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem;
+  }
+
+  .split-text p {
+    font-size: 0.85rem;
+    line-height: 2;
+    opacity: 0.72;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── EVENTS ─── */
+  .events {
+    background: var(--ink);
+  }
+
+  .events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+  }
+
+  .event-card {
+    background: #1a1208;
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+
+  .event-card:hover { background: #251a0a; }
+  .event-card:hover::before { transform: scaleY(1); }
+
+  .event-type {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .event-desc {
+    font-size: 0.78rem;
+    opacity: 0.65;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .event-dates {
+    font-size: 0.72rem;
+    opacity: 0.5;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .event-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  /* ─── MITTAGSTISCH BANNER ─── */
+  .mittagstisch {
+    background: var(--wine);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    overflow: hidden;
+  }
+
+  .mittagstisch-img {
+    overflow: hidden;
+  }
+
+  .mittagstisch-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mittagstisch-content {
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .mittagstisch-dates {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+
+  .date-chip {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(245,240,232,0.3);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+
+  /* ─── GALERIE ─── */
+  .gallery {
+    background: #201608;
+    padding: 5rem 0;
+  }
+
+  .gallery-header {
+    padding: 0 4rem 3rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 3px;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease, filter 0.4s;
+    filter: brightness(0.85) saturate(0.9);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.05);
+    filter: brightness(1) saturate(1.1);
+  }
+
+  .gallery-item.tall {
+    grid-row: span 2;
+  }
+
+  .gallery-item.wide {
+    grid-column: span 2;
+  }
+
+  .gallery-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(26,18,8,0.85));
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+
+  /* ─── FEIERN ─── */
+  .feiern {
+    background: var(--ink);
+    padding: 6rem 4rem;
+  }
+
+  .feiern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    margin-top: 3rem;
+  }
+
+  .feiern-item {
+    background: #1a1208;
+    padding: 3rem 2.5rem;
+  }
+
+  .feiern-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .feiern-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-bottom: 0.8rem;
+  }
+
+  .feiern-text {
+    font-size: 0.78rem;
+    opacity: 0.6;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .feiern-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .feiern-link {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.4rem 0.8rem;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .feiern-link:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ─── ABHOLUNG + CATERING ─── */
+  .services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #201608;
+    gap: 1px;
+  }
+
+  .service-item {
+    padding: 5rem 4rem;
+    background: #201608;
+  }
+
+  .service-item:first-child {
+    background: #1c130a;
+  }
+
+  /* ─── GUTSCHEINE ─── */
+  .gutscheine {
+    background: var(--wine);
+    padding: 6rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .gutscheine-img {
+    overflow: hidden;
+    height: 400px;
+  }
+
+  .gutscheine-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gutschein-highlight {
+    background: rgba(26,18,8,0.3);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    opacity: 0.85;
+  }
+
+  /* ─── KONTAKT / FOOTER ─── */
+  footer {
+    background: #100d06;
+    padding: 5rem 4rem 3rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .footer-tagline {
+    font-size: 0.78rem;
+    opacity: 0.5;
+    line-height: 1.8;
+    max-width: 260px;
+  }
+
+  .footer-col-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col p, .footer-col a {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.55;
+    line-height: 2;
+    text-decoration: none;
+    color: var(--cream);
+    transition: opacity 0.2s;
+  }
+
+  .footer-col a:hover { opacity: 1; color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    opacity: 0.35;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-legal a {
+    font-size: 0.65rem;
+    opacity: 0.35;
+    color: var(--cream);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .footer-legal a:hover { opacity: 0.8; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section, .aktuell-col, .split-text, .service-item, .gutscheine, .feiern { padding: 3rem 1.5rem; }
+    .hero-content { padding: 0 1.5rem 3rem; }
+    .info-strip { padding: 1.2rem 1.5rem; gap: 1rem; }
+    .aktuell, .split, .events-grid, .feiern-grid, .services, .gutscheine, .footer-top { grid-template-columns: 1fr; }
+    .split.reverse { direction: ltr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item.tall, .gallery-item.wide { grid-row: auto; grid-column: auto; }
+    .events-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .mittagstisch { grid-template-columns: 1fr; }
+    .mittagstisch-img { height: 250px; }
+    .mittagstisch-content { padding: 3rem 1.5rem; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Die Fledermaus</a>
+  <ul class="nav-links">
+    <li><a href="#aktuell">Aktuelles</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#feiern">Feiern</a></li>
+    <li><a href="#galerie">Einblicke</a></li>
+    <li><a href="#gutscheine">Gutscheine</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="https://book.reservino.de/de-DE/#/at/Weinhaus-Die-Fledermaus" class="nav-reserve" target="_blank">Tisch reservieren</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Weinhaus · Pulheim-Sinthern · seit 1994</p>
+    <h1 class="hero-title">Weinhaus<br><em>Die Fledermaus</em></h1>
+    <p class="hero-sub">Täglich außer Mittwoch ab 17 Uhr — Samstag & Sonntag ab 16 Uhr. Genuss, Wein und gute Gesellschaft in Pulheim-Sinthern.</p>
+    <div class="hero-actions">
+      <a href="https://book.reservino.de/de-DE/#/at/Weinhaus-Die-Fledermaus" class="btn-primary" target="_blank">Tisch reservieren</a>
+      <a href="https://a.storyblok.com/f/81634/x/4c09c7f626/speisen-april-2026.pdf" class="btn-ghost" target="_blank">Speisenkarte</a>
+    </div>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-item">
+    <div>
+      <div class="info-strip-label">Öffnungszeiten</div>
+      <div class="info-strip-value">Tägl. außer Mi ab 17 Uhr · Sa/So ab 16 Uhr</div>
+    </div>
+  </div>
+  <div class="info-strip-sep"></div>
+  <div class="info-strip-item">
+    <div>
+      <div class="info-strip-label">Restaurant</div>
+      <div class="info-strip-value">02238-59600</div>
+    </div>
+  </div>
+  <div class="info-strip-sep"></div>
+  <div class="info-strip-item">
+    <div>
+      <div class="info-strip-label">Adresse</div>
+      <div class="info-strip-value">Brauweiler Str. 39a, 50259 Pulheim-Sinthern</div>
+    </div>
+  </div>
+  <div class="info-strip-sep"></div>
+  <div class="info-strip-item">
+    <div>
+      <div class="info-strip-label">Sondertag Mai</div>
+      <div class="info-strip-value">Muttertag 10.05. ab 12 Uhr · Mi 13.05. geöffnet</div>
+    </div>
+  </div>
+</div>
+
+<!-- AKTUELL -->
+<div class="aktuell" id="aktuell">
+  <div class="aktuell-col reveal">
+    <p class="section-label">Öffnungszeiten & Info</p>
+    <h2 class="section-title">Willkommen in<br><em>der Fledermaus</em></h2>
+    <div class="divider"></div>
+    <div class="info-grid">
+      <div>
+        <div class="info-block-label">Regulär</div>
+        <div class="info-block-text">Täglich außer Mi<br>ab 17 Uhr<br>Sa & So ab 16 Uhr</div>
+      </div>
+      <div>
+        <div class="info-block-label">Sondertage Mai</div>
+        <div class="info-block-text">Muttertag ab 12 Uhr<br>Mo 11.05. geschlossen<br>Mi 13.05. geöffnet</div>
+      </div>
+      <div>
+        <div class="info-block-label">Telefon Restaurant</div>
+        <div class="info-block-text">02238-59600<br>erreichbar 17–22 Uhr</div>
+      </div>
+      <div>
+        <div class="info-block-label">Telefon Büro</div>
+        <div class="info-block-text">02234-9790493<br>erreichbar 10–16 Uhr</div>
+      </div>
+      <div>
+        <div class="info-block-label">Hunde</div>
+        <div class="info-block-text">Nur mit Anmeldung</div>
+      </div>
+      <div>
+        <div class="info-block-label">Tischrechnungen</div>
+        <div class="info-block-text">Keine Trennung bei hohem Betrieb</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="aktuell-col reveal">
+    <p class="section-label">Menü aktuell</p>
+    <h2 class="section-title">3 bis 5 Gänge —<br><em>saisonal & regional</em></h2>
+    <div class="divider"></div>
+    <div class="menu-prices">
+      <div class="price-item">
+        <div class="price-gang">3 Gänge</div>
+        <div class="price-amount">46<span class="price-euro"> €</span></div>
+      </div>
+      <div class="price-item">
+        <div class="price-gang">4 Gänge</div>
+        <div class="price-amount">52<span class="price-euro"> €</span></div>
+      </div>
+      <div class="price-item">
+        <div class="price-gang">5 Gänge</div>
+        <div class="price-amount">58<span class="price-euro"> €</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.75rem;opacity:0.55;line-height:1.8;margin-bottom:1.5rem;">Mit Veggie-Hauptgang –10 € · Fleisch & Fisch nur bei zertifizierten Händlern · Obst, Gemüse & Kartoffeln aus der Region.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://a.storyblok.com/f/81634/x/4c09c7f626/speisen-april-2026.pdf" class="btn-primary" target="_blank">Speisenkarte</a>
+      <a href="https://a.storyblok.com/f/81634/x/3a49266088/flaschenweine-2025.pdf" class="btn-ghost" target="_blank">Weinkarte</a>
+    </div>
+  </div>
+</div>
+
+<!-- MITTAGSTISCH -->
+<div class="mittagstisch">
+  <div class="mittagstisch-img">
+    <img src="https://img2.storyblok.com/1280x0/f/81634/631x758/b91d273ca9/mittagstisch-plakat-rot.jpg" alt="Mittagstisch" loading="lazy">
+  </div>
+  <div class="mittagstisch-content reveal">
+    <p class="section-label">Mittagstisch · 12–15 Uhr</p>
+    <h2 class="section-title">Frühling in<br><em>der Fledermaus</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:0.82rem;opacity:0.8;line-height:1.9;margin-bottom:1.5rem;">Ausgewählte Sonntage und Feiertage öffnen wir mittags für unseren Mittagstisch. Reservierung online oder telefonisch im Büro (Mo–Fr 8–17 Uhr, Tel. 02234-9790493).</p>
+    <div class="mittagstisch-dates">
+      <div class="date-chip">So 17.05.</div>
+      <div class="date-chip">Fr 22.05.</div>
+      <div class="date-chip">Di 26.05.</div>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://book.reservino.de/de-DE/#/at/Weinhaus-Die-Fledermaus" class="btn-primary" target="_blank">Tisch reservieren</a>
+      <a href="https://a.storyblok.com/f/81634/x/916733af75/180426-lunch-menu.pdf" class="btn-ghost" target="_blank">Lunch Menü</a>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="events-header">
+    <div>
+      <p class="section-label">Veranstaltungen 2026/27</p>
+      <h2 class="section-title">Events &<br><em>besondere Abende</em></h2>
+    </div>
+    <a href="https://book.reservino.de/de-DE/#/at/Weinhaus-Die-Fledermaus" class="btn-ghost" target="_blank">Jetzt reservieren</a>
+  </div>
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <div class="event-type">KrimiLokal</div>
+      <h3 class="event-title">4-Gang-Menü<br>& Mord</h3>
+      <p class="event-desc">Ein Abend voller Spannung, Kulinarik und theatralischer Unterhaltung. Einlass 17:30 Uhr, Beginn 18 Uhr.</p>
+      <div class="event-dates">
+        22.11.26 — Ein mörderischer Empfang<br>
+        06. + 13.12.26 — Heiter rieselt der Tod<br>
+        17.01.27 — Ein mörderischer Empfang<br>
+        21.02. + 14.03.27 — Der Tod heiratet mit
+      </div>
+      <div class="event-price">99 € p.P.</div>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-type">Tapas · Wein · Olivenöl</div>
+      <h3 class="event-title">Seminar mit<br>Carmen Sànchez</h3>
+      <p class="event-desc">4-gängiges Tapas-Menü, Olivenölseminar und Weinprobe mit Carmen Sànchez Garcia. Einlass 17:30 Uhr.</p>
+      <div class="event-dates">
+        08.11.26<br>
+        15.11.26
+      </div>
+      <div class="event-price">99 € p.P.</div>
+    </div>
+    <div class="event-card reveal">
+      <div class="event-type">Menü Musical · Advent</div>
+      <h3 class="event-title">Musik & Menü<br>zum Advent</h3>
+      <p class="event-desc">4-Gang-Menü und Live-Musik mit Daniela Bosenius und Julia Diederich. Ein festlicher Abend im Dezember.</p>
+      <div class="event-dates">
+        29.11.26 ab 18 Uhr
+      </div>
+      <div class="event-price">79 € p.P.</div>
+    </div>
+  </div>
+  <p style="margin-top:1.5rem;font-size:0.7rem;opacity:0.4;line-height:1.8;">Stornierung: bis 4 Wochen vorher 50 % · weniger als 4 Wochen vorher 100 % · Reservierungsbestätigung abwarten, dann Gutschein kaufen und bezahlen · Hunde bei Veranstaltungen bitte zuhause lassen</p>
+</section>
+
+<!-- GALERIE INNENANSICHTEN -->
+<div class="gallery" id="galerie">
+  <div class="gallery-header">
+    <p class="section-label">Einblicke</p>
+    <h2 class="section-title">Innen- &<br><em>Außenansichten</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item tall">
+      <img src="https://img2.storyblok.com/1280x0/f/81634/539x901/cef4161ece/startseite-0426.jpg" alt="Weinhaus Fledermaus" loading="lazy">
+      <div class="gallery-caption">Weinhaus Die Fledermaus</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://img2.storyblok.com/1280x0/f/81634/719x1024/42010e4230/menu-april-26.jpg" alt="Menü" loading="lazy">
+      <div class="gallery-caption">Aktuelles Menü</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://img2.storyblok.com/1280x0/f/81634/721x983/362d39fdc8/events-0326.jpg" alt="Events" loading="lazy">
+      <div class="gallery-caption">Events & Veranstaltungen</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://img2.storyblok.com/1280x0/f/81634/541x874/d9d39c02e8/kommunionsmenu-2026-mitbild-undgetrankepauschale.jpg" alt="Kommunion" loading="lazy">
+      <div class="gallery-caption">Kommunion & Feiern</div>
+    </div>
+    <div class="gallery-item wide">
+      <img src="https://img2.storyblok.com/1280x0/f/81634/549x1027/7be6d8dd75/tapas-2026-mitmenu-2.jpg" alt="Tapas" loading="lazy">
+      <div class="gallery-caption">Tapas · Wein · Olivenöl</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://img2.storyblok.com/1280x0/f/81634/613x765/45dfb8623a/feiern-startbild.jpg" alt="Feiern" loading="lazy">
+      <div class="gallery-caption">Feiern</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://img2.storyblok.com/1280x0/f/81634/740x1017/25359f12b5/muttertag-2026.jpg" alt="Muttertag" loading="lazy">
+      <div class="gallery-caption">Muttertag 2026</div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:2rem 0 0;">
+    <a href="https://www.google.com/maps/@50.973607,6.7799458,0a,82.2y,351h,90t/data=!3m4!1e1!3m2!1sAF1QipPQA8C0Uven6JT84J6ySdq7cCYIQid1ZSIHp-E8!2e10?source=apiv3" class="btn-ghost" target="_blank" style="margin-right:1rem;">360° Innenansicht</a>
+    <a href="https://www.google.com/maps/@50.973437,6.7801267,0a,82.2y,286h,90t/data=!3m4!1e1!3m2!1sAF1QipNmJiynZyz_wDS4xU_-o6iUyU8rwxRE0Uc2Zvjt!2e10?source=apiv3" class="btn-ghost" target="_blank">360° Außenansicht</a>
+  </div>
+</div>
+
+<!-- FEIERN -->
+<section class="feiern" id="feiern">
+  <p class="section-label">Private Feiern & Gruppen</p>
+  <h2 class="section-title">Feiern in<br><em>der Fledermaus</em></h2>
+  <div class="divider"></div>
+  <p style="font-size:0.85rem;opacity:0.65;line-height:2;max-width:650px;margin-bottom:3rem;">Jeder Anlass ist anders — aber alle erfordern das gleiche Maß an sorgfältiger Planung. Mit unseren Pauschalangeboten erhalten Sie einen klaren Kostenplan ohne Überraschungen. Gruppen ab 20 Personen: Sonder-Öffnungszeiten auf Anfrage.</p>
+  <div class="feiern-grid">
+    <div class="feiern-item reveal">
+      <div class="feiern-icon">✦</div>
+      <h3 class="feiern-title">Mittags · 4 Stunden</h3>
+      <p class="feiern-text">Exklusive Nutzung für Mittagsfeiern, Kommunionen, Geburtstage. Klare Pauschalangebote, keine versteckten Kosten.</p>
+      <div class="feiern-links">
+        <a href="https://a.storyblok.com/f/81634/x/307667ac65/fledermaus-pauschale-4h-mittags-2026.pdf" class="feiern-link" target="_blank">Pauschale Mittags</a>
+      </div>
+    </div>
+    <div class="feiern-item reveal">
+      <div class="feiern-icon">✦</div>
+      <h3 class="feiern-title">Abends · 4 oder 7 Stunden</h3>
+      <p class="feiern-text">Ob Hochzeit, Jubiläum oder Firmenfeier — individuelle Menükarten für Gruppen ab 10 Personen, mit 3–4 Vorspeisen zur Wahl.</p>
+      <div class="feiern-links">
+        <a href="https://a.storyblok.com/f/81634/x/aff5e0ef29/fledermaus-pauschale-4h-abends-2026.pdf" class="feiern-link" target="_blank">4h Abends</a>
+        <a href="https://a.storyblok.com/f/81634/x/2aa1586172/fledermaus-pauschale-7h-abends-2026.pdf" class="feiern-link" target="_blank">7h Abends</a>
+        <a href="https://a.storyblok.com/f/81634/x/acc74a12a1/fledermaus-fakten-2026.pdf" class="feiern-link" target="_blank">Wissenswertes</a>
+      </div>
+    </div>
+    <div class="feiern-item reveal">
+      <div class="feiern-icon">✦</div>
+      <h3 class="feiern-title">Trauerfeiern</h3>
+      <p class="feiern-text">Wir begleiten auch Trauerfeiern mit dem nötigen Einfühlungsvermögen und Würde — persönlich, diskret, fürsorglich.</p>
+      <div class="feiern-links">
+        <a href="https://a.storyblok.com/f/81634/x/4d45e6091f/trauerfeier-2025.pdf" class="feiern-link" target="_blank">Trauerfeier Info</a>
+        <a href="mailto:info@weinhausfledermaus.de" class="feiern-link">Anfrage stellen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABHOLUNG + CATERING -->
+<div class="services">
+  <div class="service-item reveal" style="padding:0;position:relative;overflow:hidden;min-height:500px;">
+    <img src="https://img2.storyblok.com/1280x0/f/81634/760x887/d9599ed8b6/ausser-haus.jpg" alt="Speisen zur Abholung" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.35);">
+    <div style="position:relative;z-index:2;padding:4rem;">
+      <p class="section-label">Außer Haus</p>
+      <h2 class="section-title">Speisen<br><em>zur Abholung</em></h2>
+      <div class="divider"></div>
+      <p style="font-size:0.82rem;opacity:0.8;line-height:2;margin-bottom:1.5rem;">Bestellungen per E-Mail oder telefonisch. Am Wochenende (Fr, Sa, So) nur bis 18 Uhr. Für Gruppen ab 6 Personen richten wir in Melamin-Schalen und GN-Behältern (Backofen-geeignet) an.</p>
+      <p style="font-size:0.75rem;opacity:0.55;line-height:1.9;margin-bottom:1.5rem;">Bestellung gleicher Tag (Wochenende): bis 17 Uhr · Mittwoch Ruhetag · Einweg oder Mehrweg (Mepal, 3 Tage Rückgabe)</p>
+      <a href="mailto:info@weinhausfledermaus.de" class="btn-primary">Jetzt bestellen</a>
+    </div>
+  </div>
+  <div class="service-item reveal" style="padding:0;position:relative;overflow:hidden;min-height:500px;">
+    <img src="https://img2.storyblok.com/1280x0/f/81634/754x953/aaecd837a8/catering.jpg" alt="Catering" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.3);">
+    <div style="position:relative;z-index:2;padding:4rem;">
+      <p class="section-label">Catering seit 1994</p>
+      <h2 class="section-title">Feiern fast<br><em>überall</em></h2>
+      <div class="divider"></div>
+      <p style="font-size:0.82rem;opacity:0.8;line-height:2;margin-bottom:1.5rem;">Kulinarische Genüsse, wo immer Sie wollen. Buffets ab 20 Personen — auf Wunsch mit Tellern, Besteck, Gläsern und Equipment. Auch außerhalb der Öffnungszeiten.</p>
+      <p style="font-size:0.75rem;opacity:0.55;line-height:1.9;margin-bottom:1.5rem;">Für kleinere Events innerhalb der Öffnungszeiten: gemischte Vorspeisenplatten & Genussboxen für je 6 Personen.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="https://a.storyblok.com/f/81634/x/72bfac9bf6/catering-20-2026.pdf" class="btn-primary" target="_blank">Buffets ab 20 Pers.</a>
+        <a href="mailto:info@weinhausfledermaus.de" class="btn-ghost">Anfrage stellen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GUTSCHEINE -->
+<div class="gutscheine" id="gutscheine">
+  <div class="gutscheine-img reveal">
+    <img src="https://img2.storyblok.com/1280x0/f/81634/778x785/9e3fd3839d/gutschein.jpg" alt="Gutscheine" loading="lazy">
+  </div>
+  <div class="reveal">
+    <p class="section-label">Geschenkidee</p>
+    <h2 class="section-title">Gutscheine —<br><em>einfach & bequem</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:0.85rem;opacity:0.85;line-height:2;margin-bottom:1rem;">Bestellen Sie unsere Gutscheine bequem im Online-Shop. Sie erhalten eine Bestellbestätigung mit einem Link zur Rechnung — wir versenden direkt nach Zahlungseingang per Post.</p>
+    <div class="gutschein-highlight">
+      <strong style="color:var(--gold-pale);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;">Details</strong><br>
+      Versand kostenlos · 1–2 Werktage Zustellung · Gültigkeit 3 Jahre (36 Monate) · Ausschließlich für Weinhaus Die Fledermaus, Sinthern · Auch direkt vor Ort 16–18 Uhr erhältlich
+    </div>
+    <div style="margin-top:2rem;">
+      <a href="https://www.weinhausfledermaus.de/gutscheine" class="btn-primary" target="_blank">Zum Gutschein-Shop</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="kontakt">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Weinhaus Die Fledermaus</div>
+      <p class="footer-tagline">Genuss, Wein und gute Gesellschaft seit 1994 in Pulheim-Sinthern — für jeden Anlass, der ein gutes Essen verdient.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Adresse</div>
+      <p>Brauweiler Straße 39a</p>
+      <p>50259 Pulheim-Sinthern</p>
+      <a href="mailto:info@weinhausfledermaus.de">info@weinhausfledermaus.de</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Telefon</div>
+      <p>Restaurant: 02238-59600</p>
+      <p>(17–22 Uhr)</p>
+      <p>Büro: 02234-9790493</p>
+      <p>(10–16 Uhr)</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigation</div>
+      <a href="#aktuell">Aktuelles & Menü</a>
+      <a href="#events">Events</a>
+      <a href="#feiern">Feiern</a>
+      <a href="#galerie">Einblicke</a>
+      <a href="#gutscheine">Gutscheine</a>
+      <a href="https://www.facebook.com/weinrestaurant.pulheim" target="_blank">Facebook</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Weinhaus Die Fledermaus, Pulheim-Sinthern</span>
+    <div class="footer-legal">
+      <a href="https://www.weinhausfledermaus.de/impressum" target="_blank">Impressum</a>
+      <a href="https://www.weinhausfledermaus.de/datenschutz" target="_blank">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
