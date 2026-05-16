@@ -116,7 +116,7 @@
   .hero-img {
     position: absolute;
     inset: 0;
-    background-image: url('https://img2.storyblok.com/1280x0/f/81634/539x901/cef4161ece/startseite-0426.jpg');
+    background-image: url('img/startseite.jpg');
     background-size: cover;
     background-position: center top;
     transform: scale(1.05);
@@ -929,7 +929,7 @@
 <!-- MITTAGSTISCH -->
 <div class="mittagstisch">
   <div class="mittagstisch-img">
-    <img src="https://img2.storyblok.com/1280x0/f/81634/631x758/b91d273ca9/mittagstisch-plakat-rot.jpg" alt="Mittagstisch" loading="lazy">
+    <img src="img/mittagstisch.jpg" alt="Mittagstisch" loading="lazy">
   </div>
   <div class="mittagstisch-content reveal">
     <p class="section-label">Mittagstisch · 12–15 Uhr</p>
@@ -1002,37 +1002,49 @@
   </div>
   <div class="gallery-grid">
     <div class="gallery-item tall">
-      <img src="https://img2.storyblok.com/1280x0/f/81634/539x901/cef4161ece/startseite-0426.jpg" alt="Weinhaus Fledermaus" loading="lazy">
+      <img src="img/startseite.jpg" alt="Weinhaus Fledermaus" loading="lazy">
       <div class="gallery-caption">Weinhaus Die Fledermaus</div>
     </div>
-    <div class="gallery-item">
-      <img src="https://img2.storyblok.com/1280x0/f/81634/719x1024/42010e4230/menu-april-26.jpg" alt="Menü" loading="lazy">
-      <div class="gallery-caption">Aktuelles Menü</div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://img2.storyblok.com/1280x0/f/81634/721x983/362d39fdc8/events-0326.jpg" alt="Events" loading="lazy">
-      <div class="gallery-caption">Events & Veranstaltungen</div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://img2.storyblok.com/1280x0/f/81634/541x874/d9d39c02e8/kommunionsmenu-2026-mitbild-undgetrankepauschale.jpg" alt="Kommunion" loading="lazy">
-      <div class="gallery-caption">Kommunion & Feiern</div>
-    </div>
     <div class="gallery-item wide">
-      <img src="https://img2.storyblok.com/1280x0/f/81634/549x1027/7be6d8dd75/tapas-2026-mitmenu-2.jpg" alt="Tapas" loading="lazy">
-      <div class="gallery-caption">Tapas · Wein · Olivenöl</div>
-    </div>
-    <div class="gallery-item">
-      <img src="https://img2.storyblok.com/1280x0/f/81634/613x765/45dfb8623a/feiern-startbild.jpg" alt="Feiern" loading="lazy">
+      <img src="img/feiern.jpg" alt="Feiern" loading="lazy">
       <div class="gallery-caption">Feiern</div>
     </div>
     <div class="gallery-item">
-      <img src="https://img2.storyblok.com/1280x0/f/81634/740x1017/25359f12b5/muttertag-2026.jpg" alt="Muttertag" loading="lazy">
-      <div class="gallery-caption">Muttertag 2026</div>
+      <img src="img/gutschein.jpg" alt="Gutschein" loading="lazy">
+      <div class="gallery-caption">Gutscheine</div>
+    </div>
+    <div class="gallery-item">
+      <img src="img/ausser-haus.jpg" alt="Außer Haus" loading="lazy">
+      <div class="gallery-caption">Speisen zur Abholung</div>
+    </div>
+    <div class="gallery-item wide">
+      <img src="img/catering.jpg" alt="Catering" loading="lazy">
+      <div class="gallery-caption">Catering seit 1994</div>
     </div>
   </div>
-  <div style="text-align:center;padding:2rem 0 0;">
-    <a href="https://www.google.com/maps/@50.973607,6.7799458,0a,82.2y,351h,90t/data=!3m4!1e1!3m2!1sAF1QipPQA8C0Uven6JT84J6ySdq7cCYIQid1ZSIHp-E8!2e10?source=apiv3" class="btn-ghost" target="_blank" style="margin-right:1rem;">360° Innenansicht</a>
-    <a href="https://www.google.com/maps/@50.973437,6.7801267,0a,82.2y,286h,90t/data=!3m4!1e1!3m2!1sAF1QipNmJiynZyz_wDS4xU_-o6iUyU8rwxRE0Uc2Zvjt!2e10?source=apiv3" class="btn-ghost" target="_blank">360° Außenansicht</a>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px;">
+    <a href="https://www.google.com/maps/@50.973607,6.7799458,0a,82.2y,351h,90t/data=!3m4!1e1!3m2!1sAF1QipPQA8C0Uven6JT84J6ySdq7cCYIQid1ZSIHp-E8!2e10?source=apiv3" target="_blank" style="position:relative;display:block;height:280px;overflow:hidden;text-decoration:none;background:#1a1208;">
+      <img src="img/feiern.jpg" alt="Innenansicht 360°" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.45);transition:filter 0.4s,transform 0.5s;transform:scale(1.02);" onmouseover="this.style.filter='brightness(0.25)';this.style.transform='scale(1.06)'" onmouseout="this.style.filter='brightness(0.45)';this.style.transform='scale(1.02)'">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+        <div style="width:56px;height:56px;border:1px solid rgba(201,168,76,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🧭</div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:0.4rem;">Virtueller Rundgang</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:#f5f0e8;line-height:1.1;">Innenansicht</div>
+        </div>
+        <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);border:1px solid rgba(245,240,232,0.2);padding:0.4rem 1rem;">360° öffnen</div>
+      </div>
+    </a>
+    <a href="https://www.google.com/maps/@50.973437,6.7801267,0a,82.2y,286h,90t/data=!3m4!1e1!3m2!1sAF1QipNmJiynZyz_wDS4xU_-o6iUyU8rwxRE0Uc2Zvjt!2e10?source=apiv3" target="_blank" style="position:relative;display:block;height:280px;overflow:hidden;text-decoration:none;background:#1a1208;">
+      <img src="img/startseite.jpg" alt="Außenansicht 360°" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.45);transition:filter 0.4s,transform 0.5s;transform:scale(1.02);" onmouseover="this.style.filter='brightness(0.25)';this.style.transform='scale(1.06)'" onmouseout="this.style.filter='brightness(0.45)';this.style.transform='scale(1.02)'">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;">
+        <div style="width:56px;height:56px;border:1px solid rgba(201,168,76,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🧭</div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#c9a84c;margin-bottom:0.4rem;">Virtueller Rundgang</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:#f5f0e8;line-height:1.1;">Außenansicht</div>
+        </div>
+        <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);border:1px solid rgba(245,240,232,0.2);padding:0.4rem 1rem;">360° öffnen</div>
+      </div>
+    </a>
   </div>
 </div>
 
@@ -1075,29 +1087,29 @@
 
 <!-- ABHOLUNG + CATERING -->
 <div class="services">
-  <div class="service-item reveal" style="padding:0;position:relative;overflow:hidden;min-height:500px;">
-    <img src="https://img2.storyblok.com/1280x0/f/81634/760x887/d9599ed8b6/ausser-haus.jpg" alt="Speisen zur Abholung" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.35);">
-    <div style="position:relative;z-index:2;padding:4rem;">
-      <p class="section-label">Außer Haus</p>
-      <h2 class="section-title">Speisen<br><em>zur Abholung</em></h2>
-      <div class="divider"></div>
-      <p style="font-size:0.82rem;opacity:0.8;line-height:2;margin-bottom:1.5rem;">Bestellungen per E-Mail oder telefonisch. Am Wochenende (Fr, Sa, So) nur bis 18 Uhr. Für Gruppen ab 6 Personen richten wir in Melamin-Schalen und GN-Behältern (Backofen-geeignet) an.</p>
-      <p style="font-size:0.75rem;opacity:0.55;line-height:1.9;margin-bottom:1.5rem;">Bestellung gleicher Tag (Wochenende): bis 17 Uhr · Mittwoch Ruhetag · Einweg oder Mehrweg (Mepal, 3 Tage Rückgabe)</p>
-      <a href="mailto:info@weinhausfledermaus.de" class="btn-primary">Jetzt bestellen</a>
+  <div class="service-item reveal">
+    <div style="width:100%;height:220px;overflow:hidden;margin-bottom:2rem;">
+      <img src="img/ausser-haus.jpg" alt="Speisen zur Abholung" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.75) saturate(0.8);">
     </div>
+    <p class="section-label">Außer Haus</p>
+    <h2 class="section-title">Speisen<br><em>zur Abholung</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:0.82rem;opacity:0.65;line-height:2;margin-bottom:1.5rem;">Bestellungen per E-Mail oder telefonisch. Am Wochenende (Fr, Sa, So) nur bis 18 Uhr. Für Gruppen ab 6 Personen richten wir in Melamin-Schalen und GN-Behältern (Backofen-geeignet) an.</p>
+    <p style="font-size:0.75rem;opacity:0.5;line-height:1.9;margin-bottom:1.5rem;">Bestellung gleicher Tag (Wochenende): bis 17 Uhr · Mittwoch Ruhetag · Einweg oder Mehrweg (Mepal, 3 Tage Rückgabe)</p>
+    <a href="mailto:info@weinhausfledermaus.de" class="btn-ghost">Jetzt bestellen</a>
   </div>
-  <div class="service-item reveal" style="padding:0;position:relative;overflow:hidden;min-height:500px;">
-    <img src="https://img2.storyblok.com/1280x0/f/81634/754x953/aaecd837a8/catering.jpg" alt="Catering" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.3);">
-    <div style="position:relative;z-index:2;padding:4rem;">
-      <p class="section-label">Catering seit 1994</p>
-      <h2 class="section-title">Feiern fast<br><em>überall</em></h2>
-      <div class="divider"></div>
-      <p style="font-size:0.82rem;opacity:0.8;line-height:2;margin-bottom:1.5rem;">Kulinarische Genüsse, wo immer Sie wollen. Buffets ab 20 Personen — auf Wunsch mit Tellern, Besteck, Gläsern und Equipment. Auch außerhalb der Öffnungszeiten.</p>
-      <p style="font-size:0.75rem;opacity:0.55;line-height:1.9;margin-bottom:1.5rem;">Für kleinere Events innerhalb der Öffnungszeiten: gemischte Vorspeisenplatten & Genussboxen für je 6 Personen.</p>
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-        <a href="https://a.storyblok.com/f/81634/x/72bfac9bf6/catering-20-2026.pdf" class="btn-primary" target="_blank">Buffets ab 20 Pers.</a>
-        <a href="mailto:info@weinhausfledermaus.de" class="btn-ghost">Anfrage stellen</a>
-      </div>
+  <div class="service-item reveal">
+    <div style="width:100%;height:220px;overflow:hidden;margin-bottom:2rem;">
+      <img src="img/catering.jpg" alt="Catering" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.75) saturate(0.8);">
+    </div>
+    <p class="section-label">Catering seit 1994</p>
+    <h2 class="section-title">Feiern fast<br><em>überall</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:0.82rem;opacity:0.65;line-height:2;margin-bottom:1.5rem;">Kulinarische Genüsse, wo immer Sie wollen. Buffets ab 20 Personen — auf Wunsch mit Tellern, Besteck, Gläsern und Equipment. Auch außerhalb der Öffnungszeiten.</p>
+    <p style="font-size:0.75rem;opacity:0.5;line-height:1.9;margin-bottom:1.5rem;">Für kleinere Events innerhalb der Öffnungszeiten: gemischte Vorspeisenplatten & Genussboxen für je 6 Personen.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://a.storyblok.com/f/81634/x/72bfac9bf6/catering-20-2026.pdf" class="btn-ghost" target="_blank">Buffets ab 20 Pers.</a>
+      <a href="mailto:info@weinhausfledermaus.de" class="btn-ghost">Anfrage stellen</a>
     </div>
   </div>
 </div>
@@ -1105,7 +1117,7 @@
 <!-- GUTSCHEINE -->
 <div class="gutscheine" id="gutscheine">
   <div class="gutscheine-img reveal">
-    <img src="https://img2.storyblok.com/1280x0/f/81634/778x785/9e3fd3839d/gutschein.jpg" alt="Gutscheine" loading="lazy">
+    <img src="img/gutschein.jpg" alt="Gutscheine" loading="lazy">
   </div>
   <div class="reveal">
     <p class="section-label">Geschenkidee</p>
