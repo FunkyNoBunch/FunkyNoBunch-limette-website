@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum — Limette Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #b5e33a;
+    --lime-dark: #8ab829;
+    --black: #111208;
+    --charcoal: #1e1f17;
+    --white: #fafaf5;
+    --warm: #f5f0e8;
+    --text-muted: #6b6b5a;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--black); }
+
+  nav {
+    background: var(--charcoal);
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo img { height: 48px; width: auto; filter: brightness(0) invert(1); }
+  .nav-back {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .nav-back:hover { color: var(--lime); }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2rem 6rem;
+  }
+  .page-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime-dark);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+  h1 em { font-style: italic; color: var(--lime-dark); }
+
+  .block {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .block:last-child { border-bottom: none; }
+  .block h2 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+    color: var(--black);
+  }
+  .block p, .block address {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    font-style: normal;
+  }
+  .block a { color: var(--lime-dark); text-decoration: none; }
+  .block a:hover { text-decoration: underline; }
+
+  footer {
+    background: var(--charcoal);
+    padding: 2rem 3rem;
+    text-align: center;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.75rem;
+  }
+  footer a { color: rgba(255,255,255,0.3); text-decoration: none; margin: 0 1rem; }
+  footer a:hover { color: var(--lime); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="logo.png" alt="Limette"></a>
+  <a href="index.html" class="nav-back">← Zurück zur Startseite</a>
+</nav>
+
+<div class="page">
+  <p class="page-label">Rechtliches</p>
+  <h1>Impressum</h1>
+
+  <div class="block">
+    <h2>Angaben gemäß § 5 TMG</h2>
+    <address>
+      Limette Restaurant &amp; Terrasse<br>
+      Ristorante – Pizzeria<br>
+      Inh.: Aylin Bruckmann<br>
+      Aachener Straße 532<br>
+      50226 Frechen-Königsdorf
+    </address>
+  </div>
+
+  <div class="block">
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <a href="tel:022342779492">02234 – 277 94 92</a><br>
+      E-Mail: <a href="mailto:info@ristorante-limette.de">info@ristorante-limette.de</a><br>
+      Web: <a href="https://www.ristorante-limette.de">www.ristorante-limette.de</a>
+    </p>
+  </div>
+
+  <div class="block">
+    <h2>Verantwortlich für den Inhalt gemäß § 55 Abs. 2 RStV</h2>
+    <p>Aylin Bruckmann<br>Aachener Straße 532<br>50226 Frechen-Königsdorf</p>
+  </div>
+
+  <div class="block">
+    <h2>Haftungsausschluss</h2>
+    <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+  </div>
+
+  <div class="block">
+    <h2>Urheberrecht</h2>
+    <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+  </div>
+</div>
+
+<footer>
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+  <span style="margin-left:1rem;">© 2026 Limette Restaurant · Inh. Aylin Bruckmann</span>
+</footer>
+
+</body>
+</html>
