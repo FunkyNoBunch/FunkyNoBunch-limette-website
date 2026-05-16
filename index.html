@@ -402,16 +402,18 @@
   .menu-card:hover { transform: translateY(-6px); }
   .menu-card-img {
     height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 4rem;
     position: relative;
     overflow: hidden;
+    background: var(--charcoal);
   }
-  .menu-card-img.pasta { background: linear-gradient(135deg, #f9e5c0, #f2c87a); }
-  .menu-card-img.pizza { background: linear-gradient(135deg, #fde8d8, #f5a07a); }
-  .menu-card-img.dolci { background: linear-gradient(135deg, #eef7c8, #c8e86c); }
+  .menu-card-img img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .menu-card:hover .menu-card-img img { transform: scale(1.06); }
   .menu-card-body { padding: 1.5rem; }
   .menu-card-category {
     font-size: 0.7rem;
@@ -772,7 +774,7 @@
   </div>
   <div class="menu-grid">
     <div class="menu-card">
-      <div class="menu-card-img pasta">🍝</div>
+      <div class="menu-card-img pasta"><img src="assets/images/carbonara.jpg?v=food847ac49" alt="Spaghetti Carbonara"></div>
       <div class="menu-card-body">
         <p class="menu-card-category">Pasta</p>
         <h3 class="menu-card-title">Spaghetti Carbonara</h3>
@@ -780,7 +782,7 @@
       </div>
     </div>
     <div class="menu-card">
-      <div class="menu-card-img pizza">🍕</div>
+      <div class="menu-card-img pizza"><img src="assets/images/pizza-dal-forno.jpg?v=food847ac49" alt="Pizza dal Forno"></div>
       <div class="menu-card-body">
         <p class="menu-card-category">Pizza</p>
         <h3 class="menu-card-title">Pizza dal Forno</h3>
@@ -788,7 +790,7 @@
       </div>
     </div>
     <div class="menu-card">
-      <div class="menu-card-img dolci">🍮</div>
+      <div class="menu-card-img dolci"><img src="assets/images/tiramisu.jpg?v=food847ac49" alt="Tiramisù della casa"></div>
       <div class="menu-card-body">
         <p class="menu-card-category">Dolci</p>
         <h3 class="menu-card-title">Tiramisù della casa</h3>
